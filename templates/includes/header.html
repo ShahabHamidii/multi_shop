@@ -1,0 +1,202 @@
+{% load static %}
+
+<!-- Top bar -->
+<div class="container-fluid bg-dark text-light py-2 d-none d-lg-block">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="d-inline-flex align-items-center small">
+                    <a class="text-light transition-link" href="tel:09194142392">
+                        <i class="fa fa-phone mr-2"></i><span>09194142392</span>
+                    </a>
+                    <span class="mx-3 text-secondary">|</span>
+                    <a class="text-light transition-link" href="mailto:shahabhamidi83@gmail.com">
+                        <i class="fa fa-envelope mr-2"></i><span>shahabhamidi83@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="d-flex align-items-center justify-content-end" style="height: 40px;">
+                    {% if user.is_authenticated %}
+                        <!-- User is logged in -->
+                        <div class="dropdown">
+                            <button class="btn btn-link text-light dropdown-toggle small p-0" type="button" 
+                                    id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-user-circle mr-2"></i>{{ user.fullname }}
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right shadow-sm" aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="#"><i class="fa fa-user mr-2"></i>My Account</a>
+                                <a class="dropdown-item" href="#"><i class="fa fa-list mr-2"></i>My Orders</a>
+                                <a class="dropdown-item" href="{%url 'account:'}"><i class="fa fa-map-marker mr-2"></i>My Addresses</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="{% url 'account:logout' %}">
+                                    <i class="fa fa-sign-out-alt mr-2"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- User is not logged in -->
+                        <a class="text-light transition-link small mr-4" href="{% url 'account:login' %}">
+                            <i class="fa fa-sign-in-alt mr-2"></i>Sign In
+                        </a>
+                        <a class="text-light transition-link small" href="{% url 'account:signup' %}">
+                            <i class="fa fa-user-plus mr-2"></i>Sign Up
+                        </a>
+                    {% endif %}
+                    
+                    <span class="mx-3 text-secondary">|</span>
+                    {% if user.is_authenticated %}
+                        <a class="btn btn-outline-secondary btn-sm rounded-pill transition-button mr-2 position-relative" href="{% url 'products:wishlist' %}">
+                            <i class="fa fa-heart mr-2"></i>Wishlist
+                            {% if wishlist_count %}
+                                <span class="badge badge-danger position-absolute" style="top: -5px; right: -5px; font-size: 10px;">{{ wishlist_count }}</span>
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                    <a class="btn btn-primary btn-sm rounded-pill transition-button" href="{% url 'cart:cart_detail' %}">
+                        <i class="fa fa-shopping-cart mr-2"></i>Cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 py-lg-0 sticky-top">
+    <div class="container">
+        <a href="{% url 'home:home' %}" class="navbar-brand font-weight-bold">
+            <h1 class="m-0 text-primary"><i class="fa fa-shopping-basket mr-2"></i>MultiShop</h1>
+        </a>
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-expanded="false">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+            <div class="navbar-nav mr-auto py-0">
+                <a href="{% url 'home:home' %}" class="nav-item nav-link active-link">
+                    <i class="fa fa-home mr-1"></i>Home
+                </a>
+                <a href="{% url 'products:listing' %}" class="nav-item nav-link">
+                    <i class="fa fa-tags mr-1"></i>Shop
+                </a>
+
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+                        <i class="fa fa-th-list mr-1"></i>Pages
+                    </a>
+                    <div class="dropdown-menu rounded-0 m-0 shadow-sm">
+                        <a href="{% url 'cart:cart_detail' %}" class="dropdown-item">
+                            <i class="fa fa-shopping-bag mr-2"></i>Shopping Cart
+                        </a>
+                        <a href="{% url 'cart:checkout' %}" class="dropdown-item">
+                            <i class="fa fa-credit-card mr-2"></i>Checkout
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'products:wishlist' %}" class="dropdown-item">
+                                <i class="fa fa-heart mr-2"></i>Wishlist
+                                {% if wishlist_count %}
+                                    <span class="badge badge-danger ml-2">{{ wishlist_count }}</span>
+                                {% endif %}
+                            </a>
+                        {% else %}
+                            <a href="{% url 'account:login' %}" class="dropdown-item">
+                                <i class="fa fa-heart mr-2"></i>Wishlist
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                <a href="{% url 'contact' %}" class="nav-item nav-link">
+                    <i class="fa fa-envelope mr-1"></i>Contact
+                </a>
+            </div>
+            <div class="navbar-nav ml-auto py-0 d-none d-lg-block">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'account:login' %}" class="btn btn-primary rounded-pill px-4 transition-button">
+                        <i class="fa fa-user mr-2"></i>My Account
+                    </a>
+                {% else %}
+                    <a href="{% url 'account:login' %}" class="btn btn-primary rounded-pill px-4 transition-button">
+                        <i class="fa fa-sign-in-alt mr-2"></i>Sign In
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .transition-link {
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .transition-link:hover {
+        color: #007bff !important;
+        transform: translateX(2px);
+    }
+    
+    .transition-button {
+        transition: all 0.3s ease;
+    }
+    
+    .transition-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+    }
+    
+    .navbar {
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .navbar-nav .nav-link {
+        position: relative;
+        transition: all 0.3s ease;
+        margin: 0 5px;
+    }
+    
+    .navbar-nav .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #007bff, #0056b3);
+        transition: width 0.3s ease;
+    }
+    
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .active-link::after {
+        width: 100%;
+    }
+    
+    .dropdown-menu {
+        border: none;
+        border-top: 3px solid #007bff;
+    }
+    
+    .dropdown-item {
+        transition: all 0.2s ease;
+        padding: 0.75rem 1.5rem;
+    }
+    
+    .dropdown-item:hover {
+        background-color: #f8f9fa;
+        color: #007bff;
+        padding-left: 2rem;
+    }
+    
+    .dropdown {
+        position: relative;
+    }
+    
+    .dropdown-menu {
+        z-index: 1050 !important;
+    }
+    
+    .navbar {
+        z-index: 1040;
+    }
+</style>
+

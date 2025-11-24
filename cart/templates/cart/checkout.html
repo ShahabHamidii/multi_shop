@@ -1,0 +1,349 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout | MultiShop{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12">
+            <nav class="breadcrumb bg-light mb-30">
+                <a class="breadcrumb-item text-dark" href="#">Home</a>
+                <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                <span class="breadcrumb-item active">Checkout</span>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+
+
+<!-- Checkout Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-lg-8">
+            <!-- Select Existing Address Section -->
+            <h5 class="section-title position-relative text-uppercase mb-3">
+                <span class="bg-secondary pr-3">Shipping Address</span>
+            </h5>
+            <div class="bg-light p-30 mb-5">
+                {% if addresses %}
+                    <div id="existing-addresses-section">
+                        <h6 class="mb-3">Select a saved address:</h6>
+                        <div class="address-list mb-4">
+                            {% for address in addresses %}
+                            <div class="card mb-2">
+                                <div class="card-body p-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="selected_address" 
+                                               id="address-{{ address.id }}" value="{{ address.id }}" 
+                                               onchange="selectAddress({{ address.id }})">
+                                        <label class="form-check-label" for="address-{{ address.id }}">
+                                            <strong>{{ address.fullname }}</strong> | 
+                                            Phone: {{ address.phone }} | 
+                                            Email: {{ address.email }}
+                                            <br>
+                                            <small class="text-muted">
+                                                {{ address.address }} | {{ address.postal_code }}
+                                            </small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <hr>
+                        <button type="button" class="btn btn-sm btn-outline-primary mb-3" 
+                                onclick="toggleAddressForm()">Add New Address</button>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-3">No saved addresses found. Please add one below.</p>
+                {% endif %}
+
+                <!-- Add New Address Form -->
+                <div id="add-address-form" {% if addresses %}style="display:none;"{% endif %}>
+                    <h6 class="mb-3">
+                        {% if addresses %}
+                            <button type="button" class="btn btn-sm btn-outline-secondary" 
+                                    onclick="toggleAddressForm()">&larr; Back</button>
+                        {% endif %}
+                        Add New Address
+                    </h6>
+                    
+                    <!-- Success Message -->
+                    <div id="address-success-message" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                        <i class="fa fa-check-circle"></i> Address added successfully!
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div id="address-error-message" class="alert alert-danger alert-dismissible fade show d-none" role="alert">
+                        <i class="fa fa-exclamation-circle"></i> <span id="error-text"></span>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    
+                    <form id="address-form" method="post" action="{% url 'cart:checkout' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="add_address">
+                        
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Full Name <span class="text-danger">*</span></label>
+                                <input class="form-control" type="text" name="fullname" 
+                                       placeholder="John Doe" required>
+                                <small class="text-danger form-error" id="fullname-error"></small>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Phone Number <span class="text-danger">*</span></label>
+                                <input class="form-control" type="text" name="phone" 
+                                       placeholder="+1 (555) 123-4567" required>
+                                <small class="text-danger form-error" id="phone-error"></small>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Email</label>
+                                <input class="form-control" type="email" name="email" 
+                                       placeholder="example@email.com">
+                                <small class="text-danger form-error" id="email-error"></small>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Postal Code <span class="text-danger">*</span></label>
+                                <input class="form-control" type="text" name="postal_code" 
+                                       placeholder="12345" required>
+                                <small class="text-danger form-error" id="postal_code-error"></small>
+                            </div>
+                            <div class="col-md-12 form-group">
+                                <label>Full Address <span class="text-danger">*</span></label>
+                                <textarea class="form-control" name="address" rows="3" 
+                                          placeholder="123 Main Street, Apt 4B, New York, NY" 
+                                          required></textarea>
+                                <small class="text-danger form-error" id="address-error"></small>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="save-address-btn">Save Address</button>
+                        <button type="button" class="btn btn-secondary ml-2" onclick="resetAddressForm()" id="cancel-address-btn">Cancel</button>
+                    </form>
+                </div>
+                
+                <!-- Hidden input to store selected address ID -->
+                <input type="hidden" id="selected-address-id" name="selected_address" value="">
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Order Summary</span></h5>
+            <div class="bg-light p-30">
+                <!-- Discount Code Section -->
+                {% if order %}
+                    {% if not order.discount_code %}
+                    <div class="border-bottom pb-3 mb-3">
+                        <h6 class="mb-3">Apply Discount Code</h6>
+                        <form method="post" action="{% url 'cart:apply_discount' order.id %}">
+                            {% csrf_token %}
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="discount_code" 
+                                       placeholder="Enter code" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-primary" type="submit">Apply</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="border-bottom pb-3 mb-3 alert alert-success">
+                        <h6 class="mb-2">
+                            <i class="fa fa-check-circle"></i> 
+                            Discount Applied: <strong>{{ order.discount_code.name }}</strong>
+                        </h6>
+                        <small class="text-muted">
+                            Save: ${{ order.discount_amount|floatformat:2 }}
+                        </small>
+                    </div>
+                    {% endif %}
+                {% endif %}
+
+                <div class="border-bottom pb-2">
+                    <div class="d-flex justify-content-between mb-3">
+                        <h6>Subtotal</h6>
+                        <h6>${{ subtotal|floatformat:2 }}</h6>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <h6 class="font-weight-medium">Shipping</h6>
+                        <h6 class="font-weight-medium">${{ shipping|floatformat:2 }}</h6>
+                    </div>
+                    {% if order.discount_code %}
+                    <div class="d-flex justify-content-between text-success">
+                        <h6 class="font-weight-medium">Discount</h6>
+                        <h6 class="font-weight-medium">-${{ order.discount_amount|floatformat:2 }}</h6>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="pt-2">
+                    <div class="d-flex justify-content-between mt-2 mb-3">
+                        <h5>Total</h5>
+                        <h5>${{ total|floatformat:2 }}</h5>
+                    </div>
+                    
+                    <!-- PayPal Payment Container -->
+                    <div id="paypal-button-container" class="mb-3"></div>
+                    
+                    <a href="{% url 'cart:cart_detail' %}" class="btn btn-block btn-outline-primary font-weight-bold py-2">Back to Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Checkout End -->
+
+<!-- Address Management Scripts -->
+<script>
+    function toggleAddressForm() {
+        var existingSection = document.getElementById('existing-addresses-section');
+        var addFormSection = document.getElementById('add-address-form');
+        
+        if (addFormSection.style.display === 'none') {
+            addFormSection.style.display = 'block';
+            if (existingSection) {
+                existingSection.style.display = 'none';
+            }
+        } else {
+            addFormSection.style.display = 'none';
+            if (existingSection) {
+                existingSection.style.display = 'block';
+            }
+        }
+        // Reset form when toggling
+        resetAddressForm();
+    }
+    
+    function selectAddress(addressId) {
+        document.getElementById('selected-address-id').value = addressId;
+        console.log('Selected address ID: ' + addressId);
+    }
+    
+    function resetAddressForm() {
+        document.getElementById('address-form').reset();
+        document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+        document.getElementById('address-success-message').classList.add('d-none');
+        document.getElementById('address-error-message').classList.add('d-none');
+    }
+    
+    // Handle address form submission
+    document.getElementById('address-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        var formData = new FormData(this);
+        var button = document.getElementById('save-address-btn');
+        button.disabled = true;
+        button.innerHTML = '<span class="spinner-border spinner-border-sm mr-2"></span>Saving...';
+        
+        fetch('{% url "cart:checkout" %}', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'X-Requested-With': 'fetch'
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            button.disabled = false;
+            button.innerHTML = 'Save Address';
+            
+            if (data.success) {
+                // Show success message
+                document.getElementById('address-success-message').classList.remove('d-none');
+                
+                // Reset form
+                resetAddressForm();
+                
+                // Reload page after 1.5 seconds to show new address
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            } else {
+                // Show errors
+                if (data.errors) {
+                    for (let field in data.errors) {
+                        var errorElement = document.getElementById(field + '-error');
+                        if (errorElement) {
+                            errorElement.textContent = data.errors[field][0];
+                        }
+                    }
+                }
+                document.getElementById('error-text').textContent = data.message || 'An error occurred. Please try again.';
+                document.getElementById('address-error-message').classList.remove('d-none');
+            }
+        })
+        .catch(error => {
+            button.disabled = false;
+            button.innerHTML = 'Save Address';
+            console.error('Error:', error);
+            document.getElementById('error-text').textContent = 'Network error. Please try again.';
+            document.getElementById('address-error-message').classList.remove('d-none');
+        });
+    });
+</script>
+
+<!-- PayPal Script -->
+<script src="https://www.paypal.com/sdk/js?client-id={{ paypal_client_id }}&currency=USD"></script>
+<script>
+    paypal.Buttons({
+        createOrder: function(data, actions) {
+            // Validate that an address is selected or exists
+            var selectedAddressId = document.getElementById('selected-address-id').value;
+            var hasExistingAddress = {{ addresses|length }} > 0;
+            
+            if (!selectedAddressId && !hasExistingAddress) {
+                alert('Please add and select a shipping address');
+                return Promise.reject('No address selected');
+            }
+            
+            // Create FormData to send address with the request
+            var formData = new FormData();
+            if (selectedAddressId) {
+                formData.append('selected_address_id', selectedAddressId);
+            }
+            
+            // Call your server to create a PayPal order
+            return fetch('{% url "cart:create_payment" %}', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: formData
+            }).then(function(res) {
+                return res.json();
+            }).then(function(data) {
+                if(data.success) {
+                    return data.order_id;
+                } else {
+                    alert('Error: ' + (data.error || 'Could not create order'));
+                    throw new Error(data.error || 'Could not create order');
+                }
+            }).catch(function(error) {
+                console.error('Error creating payment:', error);
+                alert('Failed to process payment. Please try again.');
+                return Promise.reject(error);
+            });
+        },
+        onApprove: function(data, actions) {
+            // Redirect to success page
+            window.location.href = '{% url "cart:payment_success" %}?token=' + data.orderID;
+        },
+        onError: function(err) {
+            console.log('Payment Error:', err);
+            alert('An error occurred during payment. Please try again.');
+        },
+        onCancel: function(data) {
+            // Redirect to cancel page
+            window.location.href = '{% url "cart:payment_cancel" %}?token=' + data.orderID;
+        }
+    }).render('#paypal-button-container');
+</script>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="c54dcff7-db20-456b-993c-24065ecaf095" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/css/flex-slider.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/css/fontawesome.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/css/owl.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/css/templatemo-stand-blog.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/Flaticon.woff" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/FontAwesome.otf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/flexslider-icon.eot" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/flexslider-icon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/flexslider-icon.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/flexslider-icon.woff" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/fontawesome-webfont.eot" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/fontawesome-webfont.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/fontawesome-webfont.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/fontawesome-webfont.woff" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/fontawesome-webfont.woff2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/slick.eot" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/slick.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/slick.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/fonts/slick.woff" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/about-us.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/banner-item-01.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/banner-item-02.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/banner-item-03.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/banner-item-04.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/banner-item-05.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/banner-item-06.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-post-01.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-post-02.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-post-03.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-thumb-01.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-thumb-02.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-thumb-03.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-thumb-04.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-thumb-05.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/blog-thumb-06.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/comment-author-01.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/comment-author-02.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/comment-author-03.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/cta-bg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/images/heading-bg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/js/accordions.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/js/custom.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/js/isotope.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/js/owl.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/js/slick.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/vendor/bootstrap/css/bootstrap.min.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/vendor/bootstrap/js/bootstrap.bundle.min.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Veblog/assets/vendor/jquery/jquery.min.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 7
+}]]></component>
+  <component name="ProjectId" id="33EzInR7j6qFffutnT2dHSHIfDn" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-PY-251.26094.141" />
+        <option value="bundled-python-sdk-9f8e2b94138c-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.26094.141" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c54dcff7-db20-456b-993c-24065ecaf095" name="Changes" comment="" />
+      <created>1758896941946</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1758896941946</updated>
+      <workItem from="1758896942991" duration="64000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

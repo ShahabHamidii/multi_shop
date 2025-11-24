@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Successful | MultiShop{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12">
+            <nav class="breadcrumb bg-light mb-30">
+                <a class="breadcrumb-item text-dark" href="#">Home</a>
+                <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                <span class="breadcrumb-item active">Payment Success</span>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+
+<!-- Payment Success Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12 text-center py-5">
+            <div class="alert alert-success" role="alert">
+                <h2 class="alert-heading mb-4">
+                    <i class="fa fa-check-circle" style="color: green; font-size: 3rem;"></i>
+                </h2>
+                <h4>Payment Successful!</h4>
+                <p>Thank you for your purchase.</p>
+            </div>
+
+            <div class="bg-light p-30 mb-5">
+                <h5 class="section-title position-relative text-uppercase mb-3">
+                    <span class="bg-secondary pr-3">Order Details</span>
+                </h5>
+                <div class="text-left">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>Order Number:</strong> #{{ order.id }}</p>
+                            <p><strong>Order Date:</strong> {{ order.created_at|date:"M d, Y H:i" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Order Status:</strong> <span class="badge badge-success">{{ order.get_status_display }}</span></p>
+                            <p><strong>Total Amount:</strong> ${{ order.get_total }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6 class="font-weight-bold mb-3">Order Items:</h6>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.items.all %}
+                                <tr>
+                                    <td>{{ item.product.title }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>${{ item.price }}</td>
+                                    <td>${{ item.total }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <p class="mb-4">A confirmation email has been sent to your registered email address.</p>
+            
+            <a href="{% url 'home:home' %}" class="btn btn-primary px-5 py-2 mb-2">Continue Shopping</a>
+            <a href="{% url 'cart:cart_detail' %}" class="btn btn-outline-primary px-5 py-2">View Cart</a>
+        </div>
+    </div>
+</div>
+<!-- Payment Success End -->
+
+{% endblock %}

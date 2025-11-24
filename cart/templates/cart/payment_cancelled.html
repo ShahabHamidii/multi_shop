@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Cancelled | MultiShop{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12">
+            <nav class="breadcrumb bg-light mb-30">
+                <a class="breadcrumb-item text-dark" href="#">Home</a>
+                <a class="breadcrumb-item text-dark" href="#">Shop</a>
+                <span class="breadcrumb-item active">Payment Cancelled</span>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+
+<!-- Payment Cancelled Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12 text-center py-5">
+            <div class="alert alert-warning" role="alert">
+                <h2 class="alert-heading mb-4">
+                    <i class="fa fa-times-circle" style="color: orange; font-size: 3rem;"></i>
+                </h2>
+                <h4>Payment Cancelled</h4>
+                <p>Your payment has been cancelled. Your order is still in your cart.</p>
+            </div>
+
+            <div class="bg-light p-30 mb-5">
+                <p class="mb-4">You can continue shopping or try to complete your payment again.</p>
+                <p class="text-muted">If you have any questions, please contact our support team.</p>
+            </div>
+            
+            <a href="{% url 'cart:cart_detail' %}" class="btn btn-primary px-5 py-2 mb-2">Back to Cart</a>
+            <a href="{% url 'home:home' %}" class="btn btn-outline-primary px-5 py-2">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+<!-- Payment Cancelled End -->
+
+{% endblock %}

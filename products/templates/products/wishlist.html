@@ -1,0 +1,332 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist | MultiShop{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12">
+            <nav class="breadcrumb bg-light mb-30">
+                <a class="breadcrumb-item text-dark" href="{% url 'home:home' %}">Home</a>
+                <span class="breadcrumb-item active">My Wishlist</span>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+
+<!-- Wishlist Start -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12">
+            <div class="mb-4">
+                <h2 class="section-title position-relative text-uppercase">
+                    <span class="bg-secondary pr-3">
+                        <i class="fa fa-heart text-danger mr-2"></i>My Wishlist
+                    </span>
+                </h2>
+                <p class="text-muted">You have <strong>{{ total_items }}</strong> item(s) in your wishlist</p>
+            </div>
+            
+            {% if wishlist_items %}
+                <div class="row pb-3">
+                    {% for item in wishlist_items %}
+                    <div class="col-lg-3 col-md-4 col-sm-6 pb-3">
+                        <div class="product-item bg-light h-100 position-relative overflow-hidden rounded shadow-sm hover-shadow transition">
+                            <!-- Product Image -->
+                            <div class="product-img position-relative overflow-hidden" style="height: 250px;">
+                                <a href="{% url 'products:detail' item.product.id %}" style="display: block; width: 100%; height: 100%;">
+                                    {% if item.product.image %}
+                                        <img class="img-fluid w-100 h-100" src="{{ item.product.image.url }}" alt="{{ item.product.title }}" style="object-fit: cover;">
+                                    {% else %}
+                                        <img class="img-fluid w-100 h-100" src="{% static 'img/product-1.jpg' %}" alt="{{ item.product.title }}" style="object-fit: cover;">
+                                    {% endif %}
+                                </a>
+                                
+                                <!-- Product Actions Overlay -->
+                                <div class="product-action" style="opacity: 1;">
+                                    <!-- Add to Cart -->
+                                    <form method="post" action="{% url 'cart:cart_add' %}" style="display: inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                                        <input type="hidden" name="quantity" value="1">
+                                        <button type="submit" class="btn btn-outline-dark btn-square" title="Add to Cart">
+                                            <i class="fa fa-shopping-cart"></i>
+                                        </button>
+                                    </form>
+                                    
+                                    <!-- Remove from Wishlist -->
+                                    <button class="btn btn-outline-danger btn-square remove-wishlist-btn" 
+                                            data-product-id="{{ item.product.id }}" 
+                                            title="Remove from Wishlist">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                    
+                                    <!-- View Details -->
+                                    <a class="btn btn-outline-dark btn-square" href="{% url 'products:detail' item.product.id %}" title="Quick View">
+                                        <i class="fa fa-search"></i>
+                                    </a>
+                                </div>
+                                
+                                <!-- Added Date Badge -->
+                                <div class="position-absolute" style="top: 10px; right: 10px; z-index: 1;">
+                                    <span class="badge badge-primary">Added {{ item.created_at|timesince }} ago</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Product Info -->
+                            <div class="text-center py-4">
+                                <a class="h6 text-decoration-none text-dark transition-text" href="{% url 'products:detail' item.product.id %}">
+                                    {{ item.product.title|truncatewords:5 }}
+                                </a>
+                                <div class="d-flex align-items-center justify-content-center mt-2 mb-3">
+                                    <h5 class="text-primary font-weight-bold">${{ item.product.price|floatformat:2 }}</h5>
+                                    {% if item.product.discount > 0 %}
+                                        <h6 class="text-muted ml-2"><del>${{ item.product.discount|floatformat:2 }}</del></h6>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- Rating -->
+                                <div class="d-flex align-items-center justify-content-center mb-2">
+                                    {% for i in "12345" %}
+                                        <small class="fas fa-star text-warning mr-1"></small>
+                                    {% endfor %}
+                                    <small class="text-muted ml-2">(0 reviews)</small>
+                                </div>
+                                
+                                <!-- Quick Action Buttons -->
+                                <div class="mt-3">
+                                    <form method="post" action="{% url 'cart:cart_add' %}" style="display: inline;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                                        <input type="hidden" name="quantity" value="1">
+                                        <button type="submit" class="btn btn-sm btn-primary btn-block mb-2">
+                                            <i class="fa fa-shopping-cart mr-1"></i>Add to Cart
+                                        </button>
+                                    </form>
+                                    <button class="btn btn-sm btn-outline-danger btn-block remove-wishlist-btn" 
+                                            data-product-id="{{ item.product.id }}">
+                                        <i class="fa fa-trash mr-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Continue Shopping Button -->
+                <div class="row mt-5 mb-5">
+                    <div class="col-12 text-center">
+                        <a href="{% url 'products:listing' %}" class="btn btn-lg btn-primary rounded-pill px-5">
+                            <i class="fa fa-arrow-left mr-2"></i>Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Empty Wishlist -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <div class="mb-4">
+                                <i class="fas fa-heart" style="font-size: 80px; color: #dc3545; opacity: 0.3;"></i>
+                            </div>
+                            <h4 class="mb-3 text-dark">Your Wishlist is Empty</h4>
+                            <p class="text-muted mb-4">You haven't added any items to your wishlist yet.</p>
+                            <p class="text-muted mb-5">Browse our collection and add your favorite items to your wishlist!</p>
+                            <a href="{% url 'products:listing' %}" class="btn btn-lg btn-primary rounded-pill px-5">
+                                <i class="fa fa-shopping-bag mr-2"></i>Start Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<!-- Wishlist End -->
+
+<style>
+    .product-item {
+        transition: all 0.3s ease !important;
+    }
+    
+    .product-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    .hover-shadow {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .transition-text {
+        transition: all 0.3s ease;
+    }
+    
+    .transition-text:hover {
+        color: #007bff !important;
+    }
+    
+    .product-img {
+        background: #f5f5f5;
+    }
+    
+    .product-img img {
+        transition: transform 0.3s ease;
+    }
+    
+    .product-item:hover .product-img img {
+        transform: scale(1.1);
+    }
+    
+    .product-action {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        gap: 10px;
+        animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -40%);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+    }
+    
+    .btn-square {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-square:hover {
+        transform: scale(1.1);
+    }
+    
+    .btn-outline-danger {
+        color: #dc3545;
+        border-color: #dc3545;
+    }
+    
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: white;
+    }
+    
+    .section-title {
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+    }
+    
+    .section-title span {
+        font-size: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .badge-primary {
+        background-color: #007bff;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const removeWishlistBtns = document.querySelectorAll('.remove-wishlist-btn');
+        
+        removeWishlistBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productId = this.dataset.productId;
+                
+                if (confirm('Are you sure you want to remove this item from your wishlist?')) {
+                    const url = `/products/wishlist/remove/${productId}/`;
+                    
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRFToken': getCookie('csrftoken')
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Remove the product card with animation
+                            const productCard = this.closest('.col-lg-3');
+                            productCard.style.transition = 'all 0.3s ease';
+                            productCard.style.opacity = '0';
+                            productCard.style.transform = 'translateY(20px)';
+                            
+                            setTimeout(() => {
+                                productCard.remove();
+                                
+                                // Check if wishlist is now empty
+                                const remainingItems = document.querySelectorAll('.col-lg-3[class*="col-md-4"]').length;
+                                if (remainingItems === 0) {
+                                    location.reload();
+                                }
+                                
+                                showNotification(data.message);
+                            }, 300);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showNotification('An error occurred. Please try again.', 'error');
+                    });
+                }
+            });
+        });
+    });
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function showNotification(message, type = 'success') {
+        const alertClass = type === 'error' ? 'alert-danger' : 'alert-success';
+        const notification = document.createElement('div');
+        notification.className = `alert ${alertClass} alert-dismissible fade show position-fixed`;
+        notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        notification.innerHTML = `
+            ${message}
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+        `;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+</script>
+
+{% endblock %}
