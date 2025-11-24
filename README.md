@@ -30,12 +30,6 @@ Other: Django Admin, Modular Apps
 
 ⚡ Installation
 
-Clone the repo:
-
-git clone https://github.com/yourusername/django-multi-shop.git
-cd django-multi-shop
-
-
 Create a virtual environment:
 
 python3 -m venv venv
